@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Koçak Ailesi | Akşam Yemeği Davetiyesi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FAF6F0',
+                        burgundy: '#6D2E2E',
+                        'burgundy-dark': '#522020',
+                        gold: '#C5A059',
+                        coffee: '#3E2723',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Sayfa taşmasını önle ve mobil 100dvh kullan */
+        html, body {
+            min-height: 100dvh;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #FAF6F0;
+            background-image: radial-gradient(#C5A059 0.5px, transparent 0.5px), radial-gradient(#C5A059 0.5px, #FAF6F0 0.5px);
+            background-size: 24px 24px;
+            background-position: 0 0, 12px 12px;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Esnek kart boşluğu ve başlık boyutları (clamp) */
+        .invite-card {
+            padding: clamp(1.5rem, 5vw, 3rem);
+        }
+        .invite-title {
+            font-size: clamp(1.5rem, 5vw, 2rem);
+        }
+        .invite-text {
+            font-size: clamp(0.95rem, 2.8vw, 1.125rem);
+        }
+
+        /* Dokunma gecikmesini kaldır */
+        .touch-btn {
+            touch-action: manipulation;
+        }
+
+        /* Pürüzsüz küçülme ve hareket geçişi */
+        .smooth-transform {
+            transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        left 0.3s cubic-bezier(0.25, 0.8, 0.25, 1),
+                        top 0.3s cubic-bezier(0.25, 0.8, 0.25, 1),
+                        opacity 0.35s ease,
+                        background-color 0.2s ease,
+                        box-shadow 0.2s ease;
+        }
+
+        /* Kart içi geçiş animasyonu */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        /* Evet kaybolunca Hayır butonunu hafifçe vurgula */
+        @keyframes gentlePulse {
+            0%, 100% { transform: scale(1.06); box-shadow: 0 10px 25px -5px rgba(109, 46, 46, 0.25); }
+            50% { transform: scale(1.1); box-shadow: 0 15px 30px -5px rgba(109, 46, 46, 0.4); }
+        }
+        .pulse-highlight {
+            animation: gentlePulse 1.8s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="min-h-[100dvh] w-full flex items-center justify-center p-4 sm:p-6 font-sans text-coffee overflow-hidden">
+
+    <!-- Ana Davetiye Kartı -->
+    <main id="card" class="invite-card relative w-full max-w-xl bg-white/95 backdrop-blur-sm rounded-3xl shadow-2xl border border-gold/40 overflow-hidden">
+        
+        <!-- Dekoratif Altın Köşe Çizgileri -->
+        <div class="absolute top-3 left-3 w-7 h-7 sm:w-8 sm:h-8 border-t-2 border-l-2 border-gold/60 rounded-tl-xl pointer-events-none"></div>
+        <div class="absolute top-3 right-3 w-7 h-7 sm:w-8 sm:h-8 border-t-2 border-r-2 border-gold/60 rounded-tr-xl pointer-events-none"></div>
+        <div class="absolute bottom-3 left-3 w-7 h-7 sm:w-8 sm:h-8 border-b-2 border-l-2 border-gold/60 rounded-bl-xl pointer-events-none"></div>
+        <div class="absolute bottom-3 right-3 w-7 h-7 sm:w-8 sm:h-8 border-b-2 border-r-2 border-gold/60 rounded-br-xl pointer-events-none"></div>
+
+        <!-- EKRAN 1: Davetiye ve Butonlar -->
+        <div id="invite-screen" class="flex flex-col items-center text-center">
+            <!-- Sıcak Akşam Yemeği İkonu -->
+            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-cream border border-gold/40 flex items-center justify-center mb-4 sm:mb-6 shadow-inner text-2xl sm:text-3xl" aria-hidden="true">
+                🍽️
+            </div>
+
+            <span class="text-[11px] sm:text-xs uppercase tracking-[0.25em] text-gold font-semibold mb-1.5">Özel Davetiye</span>
+            <h1 class="invite-title font-serif font-bold text-burgundy mb-4 sm:mb-6">Akşam Yemeği</h1>
+            
+            <!-- Ayırıcı Çizgi -->
+            <div class="flex items-center justify-center gap-3 w-full max-w-[180px] mb-5 sm:mb-6">
+                <div class="h-px bg-gold/40 flex-1"></div>
+                <div class="w-2 h-2 rotate-45 bg-gold"></div>
+                <div class="h-px bg-gold/40 flex-1"></div>
+            </div>
+
+            <!-- İstenen Davet Mesajı -->
+            <p class="invite-text leading-relaxed text-coffee/90 mb-6 sm:mb-8 font-medium">
+                "Merhaba! Koçak ailesinden ben Ziya Koçak. Bu akşam yemeğine soframıza davetlisiniz, sizlere daha iyi bir sunum yapabilmek adına, katılım sağlayıp sağlayamayacağınızı teyit etmemiz gerekli. Katılımınız bizlere onur verecektir."
+            </p>
+
+            <!-- Butonların Yer Aldığı Alan (Mobilde alt alta, masaüstünde yan yana) -->
+            <div id="button-arena" class="w-full flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+                <!-- Evet Katılacağım Butonu -->
+                <button id="yes-btn" type="button" class="touch-btn smooth-transform w-full sm:w-auto px-6 py-3.5 rounded-xl bg-burgundy text-white font-semibold shadow-lg hover:bg-burgundy-dark active:scale-95 focus:outline-none whitespace-nowrap cursor-pointer select-none border border-burgundy-dark">
+                    Evet Katılacağım
+                </button>
+
+                <!-- Maalesef Katılamayacağım Butonu -->
+                <button id="no-btn" type="button" class="touch-btn smooth-transform w-full sm:w-auto px-6 py-3.5 rounded-xl bg-cream text-coffee font-semibold shadow-md border-2 border-gold/60 hover:bg-gold/10 active:scale-95 focus:outline-none whitespace-nowrap cursor-pointer select-none">
+                    Maalesef Katılamayacağım
+                </button>
+            </div>
+        </div>
+
+        <!-- EKRAN 2: Hayır Tıklandığında Açılan Sonuç Ekranı -->
+        <div id="result-screen" class="hidden flex-col items-center text-center py-4 sm:py-6">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-cream border border-gold/50 flex items-center justify-center mb-5 sm:mb-6 shadow-inner text-3xl sm:text-4xl" aria-hidden="true">
+                😔
+            </div>
+
+            <span class="text-[11px] sm:text-xs uppercase tracking-[0.25em] text-gold font-semibold mb-3">Yanıtınız Alındı</span>
+            
+            <!-- İstenen Sonuç Mesajı -->
+            <h2 class="invite-title font-serif font-bold text-burgundy leading-snug mb-6 sm:mb-8 px-2">
+                "Bu kararı vermenize çok üzüldük, sizi anlayışla karşılıyoruz"
+            </h2>
+
+            <!-- Ayırıcı Çizgi -->
+            <div class="w-16 h-0.5 bg-gold/50 mb-6 sm:mb-8"></div>
+
+            <!-- Başa Dön Butonu -->
+            <button id="restart-btn" type="button" class="touch-btn px-5 py-2.5 rounded-xl text-sm font-medium text-coffee/80 hover:text-burgundy border border-gold/40 hover:border-burgundy/40 bg-cream/60 transition-colors cursor-pointer">
+                ↺ Başa Dön
+            </button>
+        </div>
+    </main>
+
+    <!-- Espirili Kısa Bildirim (Toast) -->
+    <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] pointer-events-none opacity-0 transition-opacity duration-300 px-4 py-2 rounded-full bg-coffee/90 text-cream text-xs sm:text-sm font-medium shadow-lg whitespace-nowrap">
+        Emin misiniz?
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const inviteScreen = document.getElementById('invite-screen');
+            const resultScreen = document.getElementById('result-screen');
+            const buttonArena = document.getElementById('button-arena');
+            const yesBtn = document.getElementById('yes-btn');
+            const noBtn = document.getElementById('no-btn');
+            const restartBtn = document.getElementById('restart-btn');
+            const toast = document.getElementById('toast');
+
+            // Kademeli küçülme adımları (9 tıklama boyunca görünür kalır)
+            const scaleSteps = [1, 0.92, 0.85, 0.78, 0.72, 0.66, 0.60, 0.55, 0.50];
+            const funnyMessages = [
+                'Emin misiniz?',
+                'Bir daha düşünün...',
+                'Yemekler hazırlanıyor...',
+                'Emin misiniz gerçekten?',
+                'Sofra çok güzel olacak...',
+                'Bakın pişman olmayın...',
+                'Israr mı ediyorsunuz?',
+                'Son şansınız...',
+                'Peki, siz bilirsiniz...'
+            ];
+
+            let yesClickCount = 0;
+            let isDetached = false;
+            let toastTimer = null;
+            let currentPos = { x: 0, y: 0 };
+
+            // Kısa bildirim göster
+            function showToast(message) {
+                toast.textContent = message;
+                toast.style.opacity = '1';
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toast.style.opacity = '0';
+                }, 1500);
+            }
+
+            // İki dikdörtgenin çakışıp çakışmadığını kontrol et
+            function rectsOverlap(a, b, pad = 12) {
+                return !(
+                    a.right + pad < b.left ||
+                    a.left - pad > b.right ||
+                    a.bottom + pad < b.top ||
+                    a.top - pad > b.bottom
+                );
+            }
+
+            // Viewport sınırları içinde güvenli konum hesapla (sıkı clamping)
+            function moveYesButtonSafely(scale) {
+                const marginX = 24;
+                const marginTop = 56; // Üst toast mesajı ile çakışmasın
+                const marginBottom = 40; // Mobil alt navigasyon çubuğu için ekstra pay
+
+                const rect = yesBtn.getBoundingClientRect();
+                const btnWidth = rect.width || 160;
+                const btnHeight = rect.height || 48;
+
+                const maxX = Math.max(marginX, window.innerWidth - btnWidth - marginX);
+                const maxY = Math.max(marginTop, window.innerHeight - btnHeight - marginBottom);
+
+                const noRect = noBtn.getBoundingClientRect();
+                let newX = marginX;
+                let newY = marginTop;
+
+                // "Maalesef Katılamayacağım" butonunun üstüne gelmemesi için birkaç kez dene
+                for (let attempt = 0; attempt < 25; attempt++) {
+                    const candidateX = marginX + Math.random() * (maxX - marginX);
+                    const candidateY = marginTop + Math.random() * (maxY - marginTop);
+                    const candidateRect = {
+                        left: candidateX,
+                        top: candidateY,
+                        right: candidateX + btnWidth,
+                        bottom: candidateY + btnHeight
+                    };
+
+                    newX = candidateX;
+                    newY = candidateY;
+
+                    if (!rectsOverlap(candidateRect, noRect, 14)) {
+                        break;
+                    }
+                }
+
+                // Ekstra güvenlik clamp
+                newX = Math.min(Math.max(marginX, newX), maxX);
+                newY = Math.min(Math.max(marginTop, newY), maxY);
+
+                currentPos = { x: newX, y: newY };
+                yesBtn.style.left = `${newX}px`;
+                yesBtn.style.top = `${newY}px`;
+                yesBtn.style.transform = `scale(${scale})`;
+                yesBtn.style.transformOrigin = 'center center';
+            }
+
+            // "Evet Katılacağım" butonuna tıklandığında
+            yesBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                yesClickCount++;
+
+                const msgIndex = Math.min(yesClickCount - 1, funnyMessages.length - 1);
+                showToast(funnyMessages[msgIndex]);
+
+                // 9. tıklamadan sonra zarifçe kaybol ve Hayır butonunu vurgula
+                if (yesClickCount >= scaleSteps.length) {
+                    yesBtn.style.transform = 'scale(0)';
+                    yesBtn.style.opacity = '0';
+                    yesBtn.style.pointerEvents = 'none';
+                    noBtn.classList.add('border-burgundy', 'pulse-highlight');
+                    return;
+                }
+
+                // İlk tıklamada butonu document.body'ye taşı ve position: fixed yap
+                // (Üst elemanlardaki olası transform/overflow etkisinden tamamen kurtulur)
+                if (!isDetached) {
+                    const initialRect = yesBtn.getBoundingClientRect();
+                    yesBtn.style.width = `${initialRect.width}px`;
+                    yesBtn.style.position = 'fixed';
+                    yesBtn.style.left = `${initialRect.left}px`;
+                    yesBtn.style.top = `${initialRect.top}px`;
+                    yesBtn.style.margin = '0';
+                    yesBtn.style.zIndex = '90';
+                    document.body.appendChild(yesBtn);
+                    isDetached = true;
+                    // Tarayıcıya pozisyonu sabitlemesi için reflow
+                    void yesBtn.offsetWidth;
+                }
+
+                const scale = scaleSteps[yesClickCount];
+                // "Hayır" butonunu hafifçe belirginleştir
+                const noScale = Math.min(1 + yesClickCount * 0.02, 1.12);
+                noBtn.style.transform = `scale(${noScale})`;
+
+                yesBtn.style.opacity = `${Math.max(1 - yesClickCount * 0.04, 0.72)}`;
+                moveYesButtonSafely(scale);
+            });
+
+            // Telefon döndürüldüğünde veya pencere boyutu değiştiğinde butonu tekrar içeri clamp'le
+            window.addEventListener('resize', () => {
+                if (!isDetached || yesClickCount >= scaleSteps.length) return;
+                const scale = scaleSteps[Math.min(yesClickCount, scaleSteps.length - 1)];
+                const marginX = 24;
+                const marginTop = 56;
+                const marginBottom = 40;
+                const rect = yesBtn.getBoundingClientRect();
+                const maxX = Math.max(marginX, window.innerWidth - rect.width - marginX);
+                const maxY = Math.max(marginTop, window.innerHeight - rect.height - marginBottom);
+
+                currentPos.x = Math.min(Math.max(marginX, currentPos.x), maxX);
+                currentPos.y = Math.min(Math.max(marginTop, currentPos.y), maxY);
+
+                yesBtn.style.left = `${currentPos.x}px`;
+                yesBtn.style.top = `${currentPos.y}px`;
+                yesBtn.style.transform = `scale(${scale})`;
+            });
+
+            // "Maalesef Katılamayacağım" butonuna tıklandığında sonuç ekranını göster
+            noBtn.addEventListener('click', () => {
+                toast.style.opacity = '0';
+                inviteScreen.style.transition = 'opacity 0.3s ease';
+                inviteScreen.style.opacity = '0';
+
+                setTimeout(() => {
+                    inviteScreen.classList.add('hidden');
+                    yesBtn.style.display = 'none';
+                    resultScreen.classList.remove('hidden');
+                    resultScreen.classList.add('flex', 'animate-fade-in');
+                }, 300);
+            });
+
+            // "Başa Dön" butonuna tıklandığında her şeyi sıfırla
+            restartBtn.addEventListener('click', () => {
+                yesClickCount = 0;
+                isDetached = false;
+                toast.style.opacity = '0';
+
+                // Sonuç ekranını gizle
+                resultScreen.classList.add('hidden');
+                resultScreen.classList.remove('flex', 'animate-fade-in');
+
+                // Evet butonunu arena içindeki ilk konumuna geri döndür
+                yesBtn.style.display = '';
+                yesBtn.style.position = '';
+                yesBtn.style.width = '';
+                yesBtn.style.left = '';
+                yesBtn.style.top = '';
+                yesBtn.style.margin = '';
+                yesBtn.style.transform = '';
+                yesBtn.style.opacity = '1';
+                yesBtn.style.pointerEvents = 'auto';
+                yesBtn.style.zIndex = '';
+                buttonArena.insertBefore(yesBtn, noBtn);
+
+                // Hayır butonunu eski haline getir
+                noBtn.style.transform = '';
+                noBtn.classList.remove('border-burgundy', 'pulse-highlight');
+
+                // Davetiye ekranını tekrar göster
+                inviteScreen.classList.remove('hidden');
+                inviteScreen.style.opacity = '1';
+                inviteScreen.classList.add('animate-fade-in');
+            });
+        });
+    </script>
+</body>
+</html>
